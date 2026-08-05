@@ -1,0 +1,5 @@
+# Two large rings (bicyclic molecules)
+guidance:
+  n_large_rings: 2
+  size:
+    n_atoms: 45

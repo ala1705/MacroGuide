@@ -1,0 +1,44 @@
+# Packaging config only; MacroGuide is cloned from git, not released on PyPI.
+#
+# After `pip install -e .`, `import macroguide` and
+# `from MolDiff.models.model import MolDiff` resolve from any working
+# directory. The scripts in scripts/ add src/ to sys.path themselves, so they
+# also run in a bare clone with no install.
+#
+# Dependencies are read from requirements.txt. requirements-lock.txt holds the
+# exact pins for reproducing the paper. setup_env.sh installs with --no-deps and
+# ignores both; `uv sync` uses them.
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macroguide"
+version = "0.1.0"
+description = "Topological guidance for macrocycle generation with diffusion models"
+# Upper bound is giotto-ph, a torch-topological dependency whose newest release
+# (0.2.4) publishes no cp313 wheel. Without the bound `uv sync` provisions the
+# newest CPython and fails at install time.
+requires-python = ">=3.10,<3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+# torch is not on PyPI in the build we want, so `uv sync` takes it from its own
+# index. Everything else resolves normally.
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["macroguide*", "MolDiff*", "MolSnapper*"]

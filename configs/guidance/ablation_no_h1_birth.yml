@@ -1,0 +1,5 @@
+# Drop the birth term: rings may not close in chemical sense
+include: macroguide.yml
+guidance:
+  h1_birth:
+    enabled: false

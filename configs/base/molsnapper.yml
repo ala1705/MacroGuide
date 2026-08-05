@@ -1,0 +1,40 @@
+# MolSnapper base-model defaults
+#
+# Pocket-conditioning settings shared by every MolSnapper run config. A run
+# config lists this and a guidance preset under `include:`, then overrides
+# num_mols, batch_size or pocket.mode as needed.
+base_model: MolSnapper
+
+model:
+  checkpoint: ckpt/MolDiff.pt
+
+# ===== MacroGuide overrides =====
+# MolSnapper clamps the H0 gradient to [-1, 1] then scales it by 0.75;
+# MolDiff only clamps.
+guidance:
+  h0_death:
+    clamp: 1.0
+    scale: 0.75
+
+# ===== MolSnapper-specific parameters =====
+# Pocket conditioning and clash avoidance
+sample:
+  clash_rate: 0.1        # strength of clash avoidance during sampling
+
+  # Pocket conditioning source. Default: the single 1h00 pocket in data/, using
+  # a set of reference points read from a file. Set
+  # `pocket.mode: directory` (see the crossdocked configs) to sweep a directory
+  # of pockets instead, computing pharmacophores per reference ligand.
+  pocket:
+    mode: single                                          # single | directory
+
+    # -- single mode --
+    pocket_path:  data/example_1h00/processed_pocket_1h00.pkl
+    ref_path:     data/example_1h00/pharmacophore.sdf     # reference points
+    protein_path: data/example_1h00/1h00_protein.pdb      # for viz / protein-aware metrics
+    use_pharma:   false     # false: the SDF atoms ARE the reference points
+    uuid:         1h00      # pocket id used for the per-pocket output subdir
+
+    # -- directory mode --
+    pocket_dir:       data/crossdocked
+    num_pharma_atoms: 12    # cap on pharmacophore points sampled per pocket

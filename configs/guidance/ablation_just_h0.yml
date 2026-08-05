@@ -1,0 +1,7 @@
+# Connectivity term only: no ring guidance at all
+include: macroguide.yml
+guidance:
+  h1_birth:
+    enabled: false
+  h1_death:
+    enabled: false

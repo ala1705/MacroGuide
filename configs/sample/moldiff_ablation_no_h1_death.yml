@@ -1,0 +1,9 @@
+base_model: MolDiff
+include: ../guidance/ablation_no_h1_death.yml
+
+model:
+  checkpoint: ckpt/MolDiff.pt
+
+sample:
+  num_mols: 100
+  batch_size: 8

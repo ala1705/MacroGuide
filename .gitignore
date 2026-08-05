@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Run outputs
+outputs/
+logs/
+
+# Model weights
+/ckpt/**/*.pt
+
+# Ignore datasets except the 1h00 example
+/data/*
+!/data/example_1h00/
+!/data/README.md
+
+# Agents
+CLAUDE.md
+
+# uv virtualenv
+.venv/

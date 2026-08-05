@@ -1,0 +1,8 @@
+# MacroGuide on the pocket-conditioned MolSnapper base model
+include:
+  - ../base/molsnapper.yml
+  - ../guidance/macroguide.yml
+
+sample:
+  num_mols: 100
+  batch_size: 8

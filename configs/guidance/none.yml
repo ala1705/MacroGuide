@@ -1,0 +1,5 @@
+# Unguided base model baseline: the original MolDiff / MolSnapper behaviour
+guidance:
+  model: none
+  size:
+    n_atoms: 30

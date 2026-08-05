@@ -1,0 +1,5 @@
+# Drop the main term: no force to make rings large
+include: macroguide.yml
+guidance:
+  h1_death:
+    enabled: false

@@ -1,0 +1,47 @@
+# MacroGuide, default configuration: one macrocycle-sized ring
+
+guidance:
+  model: macroguide
+
+  # Overall multiplier on the guidance displacement
+  strength: 1.0
+
+  # Denoising steps count down from 1000, so from_step: 1000 guides the whole
+  # trajectory. Raise `every` to guide less often.
+  from_step: 1000
+  every: 1
+
+  # How many large rings to build. 1 = macrocycle, 2 = bicyclic, ...
+  # The n longest-lived H1 features are guided, ranked by death time
+  n_large_rings: 1
+
+  # --- the three topological terms ---
+
+  # Keeps the longest cycle edge below l_star (Angstroms)
+  h1_birth:
+    enabled: true
+    weight: 1.0
+    l_star: 2.0
+    power: 1.0   # penalty exponent, not a scale
+
+  # Rings should die inside this window (in Angstroms), which sets ring size
+  h1_death:
+    enabled: true
+    weight: 1.0
+    d_min: 4.45
+    d_max: 5.05
+    power: 2.0
+
+  # Nothing should need a gap wider than l_star to connect, which keeps the
+  # molecule in one piece instead of fragmenting. In practice, conditional
+  # generation stays connected with this term disabled.
+  h0_death:
+    enabled: true
+    weight: 1.0
+    l_star: 2.0
+    power: 2.0
+    # `clamp`/`scale` are per-base-model: set them in configs/base/ instead
+
+  # --- molecule size ---
+  size:
+    n_atoms: 30

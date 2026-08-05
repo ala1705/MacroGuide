@@ -1,0 +1,5 @@
+# Drop the connectivity term: rings are guided but fragments are not penalised
+include: macroguide.yml
+guidance:
+  h0_death:
+    enabled: false

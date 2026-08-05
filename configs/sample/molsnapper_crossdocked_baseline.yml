@@ -1,0 +1,12 @@
+# Unguided MolSnapper baseline, swept over the crossdocked pocket test set.
+# Requires data/crossdocked/; the root README.md has a "CrossDocked pocket set"
+# section with the download and the expected layout.
+include:
+  - ../base/molsnapper.yml
+  - ../guidance/none.yml
+
+sample:
+  num_mols: 100
+  batch_size: 8
+  pocket:
+    mode: directory

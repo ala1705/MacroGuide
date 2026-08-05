@@ -1,0 +1,7 @@
+# Size term only
+include: macroguide.yml
+guidance:
+  h1_birth:
+    enabled: false
+  h0_death:
+    enabled: false

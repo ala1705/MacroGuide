@@ -1,0 +1,10 @@
+# Bicyclic: two large rings instead of one
+base_model: MolDiff
+include: ../guidance/bicyclic.yml
+
+model:
+  checkpoint: ckpt/MolDiff.pt
+
+sample:
+  num_mols: 100
+  batch_size: 8
